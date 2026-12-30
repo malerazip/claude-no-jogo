@@ -17,13 +17,13 @@ Baseado no [Decky LLM](https://github.com/tetractius/Decky-LLM) (BSD 3-Clause). 
 
 1. No Modo Jogo: `···` → Decky (tomada) → engrenagem → **Geral** → ative **Modo Desenvolvedor**.
 2. Aba **Desenvolvedor** → **Install Plugin from URL** → cole:
-   `https://github.com/malerazip/claude-no-jogo/releases/latest/download/claude-no-jogo.zip`
+   `https://raw.githubusercontent.com/malerazip/claude-no-jogo/main/release/claude-no-jogo.zip`
 3. Claude Code (uma vez, no Modo Desktop, Konsole): `curl -fsSL https://claude.ai/install.sh | bash` e depois `~/.local/bin/claude auth login`.
 4. Abra **Claude no Jogo** → **Configurações**: instale a voz e, no projeto do PoE2, o Path of Building 2.
 
 ## Atualizar
 
-Quando sai uma versão nova no GitHub, o plugin avisa ao abrir e em Configurações → Atualizações aparece **Atualizar para X** (também funciona com um zip novo na pasta Downloads). O Decky pede confirmação e confere o arquivo. Configurações, projetos, conversas, voz e PoB2 continuam (os downloads grandes ficam em `~/.local/share/claude-no-jogo`).
+Quando sai uma versão nova no GitHub (pasta `release/` do repositório), o plugin avisa ao abrir e em Configurações → Atualizações aparece **Atualizar para X** (também funciona com um zip novo na pasta Downloads). O Decky pede confirmação e confere o arquivo. Configurações, projetos, conversas, voz e PoB2 continuam (os downloads grandes ficam em `~/.local/share/claude-no-jogo`).
 
 ## Usar
 

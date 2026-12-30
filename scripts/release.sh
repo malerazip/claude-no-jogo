@@ -1,27 +1,27 @@
 #!/usr/bin/env bash
-# Publish a new version to GitHub: build, test, package, then create the
-# release with claude-no-jogo.zip and update.json (what the plugin checks).
-# Usage: scripts/release.sh   (version comes from package.json)
+# Publish a new version: test, package, and put claude-no-jogo.zip and
+# update.json in release/ on main. The plugin reads
+# https://raw.githubusercontent.com/malerazip/claude-no-jogo/main/release/update.json
+# Usage: NOTES="o que mudou" scripts/release.sh   (version comes from package.json)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
 VERSION=$(python3 -c "import json;print(json.load(open('package.json'))['version'])")
-TAG="v$VERSION"
-REPO="malerazip/claude-no-jogo"
+RAW="https://raw.githubusercontent.com/malerazip/claude-no-jogo/main/release"
 
 make test
 make package
-
-SHA=$(sha256sum claude-no-jogo.zip | cut -d' ' -f1)
-cat > update.json <<JSON
+mkdir -p release
+cp claude-no-jogo.zip release/claude-no-jogo.zip
+SHA=$(sha256sum release/claude-no-jogo.zip | cut -d' ' -f1)
+cat > release/update.json <<JSON
 {
   "version": "$VERSION",
-  "url": "https://github.com/$REPO/releases/download/$TAG/claude-no-jogo.zip",
-  "sha256": "$SHA"
+  "url": "$RAW/claude-no-jogo.zip",
+  "sha256": "$SHA",
+  "notes": "${NOTES:-Versão $VERSION do Claude no Jogo.}"
 }
 JSON
-
-NOTES=${NOTES:-"Versão $VERSION do Claude no Jogo."}
-gh release create "$TAG" claude-no-jogo.zip update.json \
-  --repo "$REPO" --title "Claude no Jogo $VERSION" --notes "$NOTES"
-echo "Publicado $TAG (sha256 $SHA)"
+git add -A
+git commit -m "Versão $VERSION" -m "${NOTES:-}"
+git push origin HEAD:main
+echo "Publicada a versão $VERSION (sha256 $SHA)"

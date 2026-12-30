@@ -106,9 +106,9 @@ DEFAULTS: Dict[str, Any] = {
     # Keep what the player says about their character, one file per game,
     # and send it with every question about that game (see memory.py).
     "memory_enabled": True,
-    # A JSON file {"version", "url", "sha256"} announcing new versions: the
-    # latest GitHub release. Empty: only the Downloads folder is checked.
-    "update_url": "https://github.com/malerazip/claude-no-jogo/releases/latest/download/update.json",
+    # A JSON file {"version", "url", "sha256"} announcing new versions, kept in
+    # the repo's release/ folder. Empty: only the Downloads folder is checked.
+    "update_url": "https://raw.githubusercontent.com/malerazip/claude-no-jogo/main/release/update.json",
     # Voice: speak a question, hear the answer (see voice.py).
     "voice": {
         "enabled": True,

@@ -21,4 +21,6 @@ local-test/frames/*
 .DS_Store
 .idea/
 *.local
-update.json
+
+# The published version lives in release/
+!release/claude-no-jogo.zip
