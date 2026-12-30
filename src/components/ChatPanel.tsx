@@ -44,6 +44,7 @@ import {
 import { Transcript } from "./Transcript";
 import { openEditor } from "./EditorPage";
 import { AlbumSection } from "./AlbumSection";
+import { UpdateBanner } from "./UpdateBanner";
 import { ReportButton } from "./ReportButton";
 import { ConversationsSection, ProjectSection } from "./ProjectSection";
 
@@ -244,6 +245,7 @@ export function ChatPanel() {
 
   return (
     <>
+      <UpdateBanner />
       {quickQuestions.length > 0 && (
         <PanelSection title="Perguntas rápidas">
           {quickQuestions.map((preset, index) => (

@@ -284,6 +284,8 @@ export function SettingsPanel() {
 
   return (
     <>
+      <UpdateSection />
+
       <PanelSection title="Personagem e voz">
         <PanelSectionRow>
           <ToggleField
@@ -669,8 +671,6 @@ export function SettingsPanel() {
           />
         </PanelSectionRow>
       </PanelSection>
-
-      <UpdateSection />
 
       <PanelSection title="Ajuda">
         <PanelSectionRow>
