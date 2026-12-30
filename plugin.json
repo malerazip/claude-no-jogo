@@ -1,0 +1,16 @@
+{
+  "name": "Claude no Jogo",
+  "author": "Alexandre (baseado no Decky LLM de tetractius)",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": [
+      "ai",
+      "claude",
+      "voice",
+      "screenshot",
+      "utility"
+    ],
+    "description": "Converse com o Claude sobre o jogo que você está jogando: print da tela, voz em português (L4+R4) e memória do personagem por jogo."
+  }
+}

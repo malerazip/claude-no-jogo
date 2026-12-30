@@ -1,0 +1,12 @@
+{
+  "sites": [
+    "poe2db.tw",
+    "poe2wiki.net",
+    "mobalytics.gg",
+    "maxroll.gg",
+    "pathofexile.com"
+  ],
+  "modelo": "equilibrado",
+  "pob2": true,
+  "build_pob": ""
+}

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+
+# Packaged plugin
+*.zip
+
+# Screenshots you drop in for the local test harness. Yours, not the repo's.
+local-test/frames/*
+!local-test/frames/.gitkeep
+
+.DS_Store
+.idea/
+*.local
+update.json
