@@ -1,6 +1,6 @@
 {
   "name": "claude-no-jogo",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Plugin do Decky: converse com o Claude sobre o jogo, com print, voz e memória do personagem.",
   "type": "module",
   "scripts": {

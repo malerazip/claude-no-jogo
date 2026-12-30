@@ -97,3 +97,37 @@ def test_status_reports_missing_parts(tmp_path, monkeypatch):
 def test_speak_is_noop_until_installed(tmp_path):
     v = Voice(str(tmp_path / "voice"), str(tmp_path))
     assert v.speak("oi", {"tts_voice": "pt_BR-faber-medium"}) is False
+
+
+def test_downloads_use_the_system_certificates(tmp_path, monkeypatch):
+    """Decky's bundled Python has no CA bundle of its own (CERTIFICATE_VERIFY_FAILED)."""
+    import io
+    seen = {}
+
+    class Response(io.BytesIO):
+        headers = {"Content-Length": "3"}
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake_urlopen(request, timeout=None, context=None):
+        seen["context"] = context
+        return Response(b"abc")
+
+    monkeypatch.setattr(voice_mod.urllib.request, "urlopen", fake_urlopen)
+    Voice(str(tmp_path), str(tmp_path))._download("https://x/y", str(tmp_path / "f"), "x")
+    assert seen["context"] is not None
+
+    from decky_llm import pob as pob_mod, update as update_mod
+    seen.clear()
+    monkeypatch.setattr(pob_mod.urllib.request, "urlopen", fake_urlopen)
+    import hashlib
+    pob_mod.Pob2(str(tmp_path), "/dev/null")._download("https://x/y", str(tmp_path / "g"), "x", hashlib.sha256(b"abc").hexdigest())
+    assert seen["context"] is not None
+
+
+def test_child_env_drops_decky_bundle_library_path(monkeypatch):
+    monkeypatch.setenv("LD_LIBRARY_PATH", "/tmp/_MEIxyz")
+    monkeypatch.setenv("LD_LIBRARY_PATH_ORIG", "")
+    env = voice_mod.child_env()
+    assert "LD_LIBRARY_PATH" not in env or "_MEI" not in env["LD_LIBRARY_PATH"]
+    assert env["XDG_RUNTIME_DIR"]

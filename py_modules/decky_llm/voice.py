@@ -26,6 +26,8 @@ import urllib.request
 from typing import Any, Dict, List, Optional
 
 from .errors import ConfigError, DeckyLLMError
+from .capture import host_env
+from .http import _shared_context
 from .log import logger
 
 RECORD_RATE = 16000
@@ -61,8 +63,9 @@ def voice_files(voice: str) -> List[str]:
 
 
 def child_env() -> Dict[str, str]:
-    """Environment for audio tools: Decky's service may lack the session vars."""
-    env = dict(os.environ)
+    """Environment for audio tools: without Decky's bundled library paths
+    (see capture.host_env), and with the session vars its service may lack."""
+    env = host_env()
     runtime = env.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
     env["XDG_RUNTIME_DIR"] = runtime
     env.setdefault("PULSE_SERVER", f"unix:{runtime}/pulse/native")
@@ -200,7 +203,7 @@ class Voice:
         digest = hashlib.sha256()
         self._set(step=label, progress=0)
         request = urllib.request.Request(url, headers={"User-Agent": "claude-jogo"})
-        with urllib.request.urlopen(request, timeout=60) as response, open(partial, "wb") as out:
+        with urllib.request.urlopen(request, timeout=60, context=_shared_context()) as response, open(partial, "wb") as out:
             total = int(response.headers.get("Content-Length") or 0)
             done = 0
             while True:
@@ -320,7 +323,7 @@ class Voice:
             raise VoiceError("A voz ainda não foi instalada. Vá em Configurações → Voz.")
         cmd = [self._whisper_bin(), "-m", model, "-l", "pt", "-f", wav,
                "-nt", "-np", "-t", str(max(1, min(4, os.cpu_count() or 2)))]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False, env=child_env())
         if proc.returncode != 0:
             raise VoiceError("Não consegui entender o áudio.", detail=proc.stderr[-500:])
         text = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", proc.stdout)

@@ -33,6 +33,8 @@ import urllib.request
 from typing import Any, Dict, List, Optional
 
 from .errors import DeckyLLMError
+from .capture import host_env
+from .http import _shared_context
 from .log import logger
 
 SERVER_NAME = "pob2"
@@ -190,7 +192,7 @@ class Pob2:
             self._set(running=False, step="Falhou", error=message)
 
     def _uv(self, args: List[str]) -> None:
-        env = dict(os.environ)
+        env = host_env()
         env.update({
             "UV_CACHE_DIR": self._p("cache"),
             "UV_PYTHON_INSTALL_DIR": self._p("python"),
@@ -210,7 +212,7 @@ class Pob2:
         digest = hashlib.sha256()
         self._set(step=label, progress=0)
         request = urllib.request.Request(url, headers={"User-Agent": "claude-no-jogo"})
-        with urllib.request.urlopen(request, timeout=60) as response, open(partial, "wb") as out:
+        with urllib.request.urlopen(request, timeout=60, context=_shared_context()) as response, open(partial, "wb") as out:
             total = int(response.headers.get("Content-Length") or 0)
             done = 0
             while True:
@@ -277,7 +279,7 @@ class Pob2:
         """Start the server, ask for its tools over MCP, stop it."""
         if not self.installed():
             raise PobError("O Path of Building 2 ainda não foi instalado.")
-        tools = list_tools([self.python, self.server], {**os.environ, **self.server_env()}, timeout)
+        tools = list_tools([self.python, self.server], {**host_env(), **self.server_env()}, timeout)
         return {"ok": True, "tools": len(tools), "names": tools[:30]}
 
 

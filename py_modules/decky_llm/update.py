@@ -26,6 +26,8 @@ import urllib.request
 import zipfile
 from typing import Any, Dict, List, Optional, Tuple
 
+from .http import _shared_context
+
 PACKAGE_NAME = "claude-no-jogo"
 SEARCH_DIRS = ("Downloads", "Download", "ClaudeNoJogo", "Desktop")
 
@@ -81,7 +83,7 @@ def online_candidate(url: str, timeout: float = 15) -> Optional[Dict[str, Any]]:
     if not url or not url.startswith("https://"):
         return None
     request = urllib.request.Request(url, headers={"User-Agent": PACKAGE_NAME})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with urllib.request.urlopen(request, timeout=timeout, context=_shared_context()) as response:
         data = json.loads(response.read(64_000).decode("utf-8"))
     link = str(data.get("url", ""))
     sha = str(data.get("sha256", "")).lower()
